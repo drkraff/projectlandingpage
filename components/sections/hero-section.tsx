@@ -1,12 +1,13 @@
 "use client"
 
+import { useRef, type ReactNode } from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, CirclePlay } from "lucide-react"
 import { track } from "@vercel/analytics"
 import { Button } from "@/components/ui/button"
 import { TradeMarks } from "@/components/marketing-art"
-import { HeroDemo } from "@/components/sections/hero-demo"
+import { HeroDemo, type DemoHandle } from "@/components/sections/hero-demo"
 import siteConfig from "@/lib/site.config"
 
 function Headline({ text }: { text: string }) {
@@ -14,91 +15,65 @@ function Headline({ text }: { text: string }) {
   const last = words.pop() ?? ""
   const rest = words.join(" ")
   return (
-    <h1 className="max-w-3xl font-sans text-[2rem] font-semibold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+    <h1 className="max-w-3xl font-sans text-balance text-[2.15rem] font-semibold leading-[1.08] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
       {rest && <>{rest} </>}
       <span className="text-primary">{last}</span>
     </h1>
   )
 }
 
-export function HeroSection() {
+interface HeroProps {
+  headline?: string
+  lead?: string
+  children?: ReactNode
+}
+
+export function HeroSection({ headline, lead, children }: HeroProps) {
+  const demo = useRef<DemoHandle>(null)
   const hero = siteConfig.sections.hero
   if (!hero.enabled) return null
 
   return (
-    <section className="relative px-4 pb-16 pt-28 md:px-6 md:pb-24 md:pt-32">
-      <div className="relative mx-auto grid max-w-5xl lg:grid-cols-[minmax(0,1fr)_minmax(12rem,18.5rem)] lg:items-start lg:gap-x-10">
-        <div className="min-w-0">
+    <section className="relative px-4 pb-12 pt-22 md:px-6 md:pb-16 md:pt-32">
+      <div className="relative mx-auto grid max-w-5xl lg:grid-cols-[minmax(0,1fr)_18.5rem] lg:grid-rows-[auto_1fr] lg:gap-x-12">
+        <div className="min-w-0 animate-fade-up lg:pt-6">
           {hero.badge && (
-            <div className="animate-fade-up mb-10" style={{ animationDelay: "0ms" }}>
-              <span className="inline-flex rounded-full border border-border bg-card px-3 py-1 text-sm font-medium text-muted-foreground">
-                {hero.badge}
-              </span>
-            </div>
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-sm font-medium text-muted-foreground md:mb-8">
+              <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+              {hero.badge}
+            </span>
           )}
-
-          <div className="animate-fade-up" style={{ animationDelay: "80ms" }}>
-            <Headline text={hero.headline} />
+          <Headline text={headline ?? hero.headline} />
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-pretty text-muted-foreground md:mt-6 md:text-lg">
+            {lead ?? hero.lead}
+          </p>
+          <div className="mt-5 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-4 md:mt-8">
+            <Button asChild size="lg" className="h-12 rounded-full px-6 font-semibold focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+              <Link href={hero.primaryCta.href} onClick={() => track("cta_click", { location: "hero" })}>
+                {hero.primaryCta.label}
+                <ArrowRight className="ms-2 size-4" aria-hidden />
+              </Link>
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              className="h-12 cursor-pointer gap-2 rounded-full px-4 font-semibold focus-visible:ring-primary"
+              aria-controls="vela-demo-video"
+              onClick={() => demo.current?.watch()}
+            >
+              <CirclePlay className="size-5 text-primary" aria-hidden />
+              {hero.demoLabel}
+            </Button>
           </div>
-
-          {hero.lead && (
-            <div className="animate-fade-up mt-6 max-w-2xl" style={{ animationDelay: "140ms" }}>
-              <p className="font-sans text-base leading-relaxed text-pretty text-foreground md:text-lg">
-                {hero.lead}
-              </p>
-              <TradeMarks eager className="mt-5" />
-            </div>
-          )}
-
-          {hero.secondaryCta && (
-            <p
-              className="animate-fade-up mt-6 max-w-xl font-sans text-base leading-relaxed text-muted-foreground md:text-lg"
-              style={{ animationDelay: "140ms" }}
-            >
-              {hero.secondaryCta.label}
-            </p>
-          )}
-
-          <div className="mt-8 flex max-w-3xl flex-col items-start gap-6">
-            <p
-              className="animate-fade-up font-sans text-base leading-relaxed text-pretty text-muted-foreground"
-              style={{ animationDelay: "280ms" }}
-            >
-              {hero.subheadline}
-            </p>
-
-            <div
-              className="animate-fade-up flex flex-wrap items-center gap-5"
-              style={{ animationDelay: "360ms" }}
-            >
-              <Button
-                asChild
-                size="lg"
-                className="h-12 cursor-pointer rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
-              >
-                <Link href={hero.primaryCta.href} onClick={() => track("cta_click", { location: "hero" })}>
-                  {hero.primaryCta.label}
-                  <ArrowRight className="ms-2 size-4" aria-hidden />
-                </Link>
-              </Button>
-            </div>
-          </div>
-
-          {hero.socialProofLine && (
-            <p
-              className="animate-fade-in mt-10 max-w-lg font-sans text-sm leading-relaxed text-muted-foreground md:mt-16"
-              style={{ animationDelay: "520ms" }}
-            >
-              {hero.socialProofLine}
-            </p>
-          )}
+          {hero.socialProofLine && <p className="mt-6 text-sm text-muted-foreground">{hero.socialProofLine}</p>}
         </div>
 
-        <div
-          className="mx-auto mt-12 w-full min-w-0 max-w-[18.5rem] animate-fade-up lg:mx-0 lg:mt-0 lg:max-w-none"
-          style={{ animationDelay: "180ms" }}
-        >
-          <HeroDemo />
+        <div className="mx-auto mt-6 w-full min-w-0 max-w-[18.5rem] animate-fade-up lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
+          <HeroDemo ref={demo} />
+        </div>
+
+        <div className="mt-8 lg:col-start-1 lg:row-start-2 lg:mt-10">
+          {children ?? <TradeMarks linkElectrician eager className="justify-center lg:justify-start" />}
         </div>
 
         {/* Optional configured media stays below the hero copy. */}

@@ -1,3 +1,5 @@
+import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 import { cn } from "@/lib/utils"
 import {
@@ -70,10 +72,12 @@ export function HowItWorksPanels({
 export function TradeMarks({
   ids = ["electrician", "plumber", "handyman"],
   besideLabel = true,
+  linkElectrician = false,
   eager = false,
   className,
 }: {
   ids?: readonly TradeId[]
+  linkElectrician?: boolean
   /** Empty alt when a text label sits next to the icon. Otherwise the trade name. */
   besideLabel?: boolean
   eager?: boolean
@@ -82,29 +86,32 @@ export function TradeMarks({
   const items = ids.map((id) => tradeById(id))
   return (
     <ul className={cn("flex flex-wrap gap-2", className)}>
-      {items.map((trade) => (
-        <li
-          key={trade.id}
-          className={cn(
-            "inline-flex items-center gap-2.5 rounded-full border border-border",
-            besideLabel ? "py-1 pe-3 ps-1.5" : "p-1",
-          )}
-        >
-          <Image
-            src={trade.src}
-            alt={besideLabel ? "" : trade.name}
-            width={40}
-            height={40}
-            sizes="40px"
-            loading={eager ? "eager" : "lazy"}
-            className="size-10 shrink-0"
-            style={{ width: "2.5rem", height: "2.5rem" }}
-          />
-          {besideLabel ? (
-            <span className="font-sans text-sm font-medium text-foreground">{trade.label}</span>
-          ) : null}
-        </li>
-      ))}
+      {items.map((trade) => {
+        const linked = linkElectrician && trade.id === "electrician"
+        const style = cn(
+          "inline-flex items-center gap-2 rounded-full border border-border",
+          besideLabel ? "py-1 pe-3 ps-1.5" : "p-1",
+          linked && "hover:border-primary focus-visible:outline-2 focus-visible:outline-primary",
+        )
+        const content = (
+          <>
+            <TradeIcon id={trade.id} besideLabel={besideLabel} eager={eager} />
+            {besideLabel && <span className="text-sm font-medium">{trade.label}</span>}
+          </>
+        )
+        return (
+          <li key={trade.id} className="flex">
+            {linked ? (
+              <Link href="/voice-to-quote-electricians" className={style}>
+                {content}
+                <ArrowUpRight aria-hidden className="size-4 text-primary" />
+              </Link>
+            ) : (
+              <span className={style}>{content}</span>
+            )}
+          </li>
+        )
+      })}
     </ul>
   )
 }

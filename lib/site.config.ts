@@ -49,7 +49,7 @@ const siteConfig: SiteConfig = {
     enabled: false,
     headline: "Talk the job. Send the quote before you leave.",
     subheadline:
-      "A voice note from the driveway becomes a clean contractor quote — WhatsApp or email (SMS coming) — so you’re not retyping after tools-down.",
+      "Describe the work and your prices. Review the estimate before you leave.",
     collectEmails: true,
   },
 
@@ -63,14 +63,11 @@ const siteConfig: SiteConfig = {
     hero: {
       enabled: true,
       badge: "Pre-launch waitlist",
-      headline: "Talk the job. Send the quote before you leave.",
+      headline: "Stop writing estimates at night.",
       lead:
-        "Vela is a voice-to-quote app for electricians, plumbers and handymen: record a voice note on site and get a professional quote to send by WhatsApp or email.",
-      subheadline:
-        "A voice note from the driveway becomes a clean contractor quote — WhatsApp or email (SMS coming) — so you’re not retyping after tools-down.",
+        "Describe the job and your prices on your phone. Vela turns your voice note into an itemized estimate you can review before you leave.",
       primaryCta: { label: "Join the waitlist", href: "/#waitlist" },
-      // Audience line under the headline (not a second CTA).
-      secondaryCta: { label: "For owner-operators who quote on-site", href: "/#features" },
+      demoLabel: "Watch the 24-second demo",
     },
 
     // -----------------------------------------------------------------------
@@ -88,9 +85,9 @@ const siteConfig: SiteConfig = {
     // -----------------------------------------------------------------------
     features: {
       enabled: true,
-      headline: "Drowning in estimates every night after the tools go down.",
+      headline: "From voice note to written estimate",
       subheadline:
-        "By morning the urgency’s gone. Take 2–3 days and you feel like you lose the job half the time.",
+        "Record the details while you’re still on site. Check the estimate before you send it.",
       layout: "list",
       items: [
         {
@@ -105,8 +102,8 @@ const siteConfig: SiteConfig = {
         },
         {
           icon: "send",
-          title: "Send: WhatsApp or email it to the customer (SMS coming)",
-          description: "WhatsApp or email (SMS coming) — quote in their hand same visit.",
+          title: "Share the estimate",
+          description: "Share a link by text or WhatsApp, or attach the PDF to an email.",
         },
       ],
     },
@@ -133,7 +130,15 @@ const siteConfig: SiteConfig = {
         {
           question: "What is Vela?",
           answer:
-            "Vela is a voice-to-quote app for electricians, plumbers and handymen: you record a voice note on site, and Vela turns it into a professional quote you can send by WhatsApp or email. SMS is coming.",
+            "Vela turns a voice note about a job into an itemized estimate you can review on your phone.",
+        },
+        {
+          question: "Can I check the prices before sending?",
+          answer: "Yes. You can edit quantities and prices and review the total before sharing the estimate.",
+        },
+        {
+          question: "How do I share an estimate?",
+          answer: "Share a link by text or WhatsApp, or attach the PDF to an email.",
         },
         {
           question: "Who’s it for?",
@@ -161,9 +166,9 @@ const siteConfig: SiteConfig = {
       subheadline: "For owner-operators who quote on-site.",
       inputPlaceholder: "you@email.com",
       submitLabel: "Join the waitlist",
-      successMessage: "You’re on the list. We’ll email when Vela is ready to try.",
+      successMessage: "You’re on the list. We’ll email you when you can try Vela.",
       privacyNote:
-        "Email only. We’ll write when Vela is ready to try — nothing else.",
+        "We’ll email you when Vela is ready to try.",
       supabaseTable: "waitlist",
     },
 
@@ -174,7 +179,7 @@ const siteConfig: SiteConfig = {
       enabled: true,
       brand: {
         name: "Vela",
-        tagline: "Talk the job. Send the quote before you leave.",
+        tagline: "Turn a voice note into a written estimate before you leave.",
       },
       linkGroups: [
         {

@@ -10,7 +10,7 @@ import {
 import siteConfig from "./site.config.ts"
 
 const lead =
-  "Vela is a voice-to-quote app for electricians, plumbers and handymen: you describe the job in a voice note on site, and Vela turns it into a professional quote you can send by WhatsApp or email before you leave."
+  "Tell Vela how many lights, outlets and labor hours to include. Check your prices and the total before you send it to the homeowner."
 
 const homeDescription =
   "Talk the job on site and Vela turns your voice note into a clean quote you can share by WhatsApp or email before you leave. Join the pre-launch waitlist."
@@ -69,6 +69,16 @@ describe("indexed page copy", () => {
 })
 
 describe("home waitlist copy", () => {
+  it("defines the demo label, shared waitlist target and early price review FAQ", () => {
+    const { hero, faq } = siteConfig.sections
+    assert.equal(hero.demoLabel, "Watch the 24-second demo")
+    assert.equal(hero.primaryCta.href, electriciansPage.cta.href)
+    for (const items of [faq.items, electriciansPage.faq]) {
+      const review = items.slice(0, 2).find(item => item.question === "Can I check the prices before sending?")
+      assert.match(review?.answer ?? "", /edit quantities and prices/)
+    }
+  })
+
   it("states the pre-launch badge, subheadline, and FAQ answers", () => {
     const faq = siteConfig.sections.faq
     assert.equal(siteConfig.sections.hero.badge, "Pre-launch waitlist")

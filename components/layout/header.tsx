@@ -16,7 +16,7 @@ const navLinks = [
     : []),
 ]
 
-export function Header() {
+export function Header({ localSections = false }: { localSections?: boolean }) {
   const { name } = siteConfig.sections.footer.brand
   const ctaLabel = siteConfig.sections.hero.primaryCta.label
 
@@ -82,7 +82,7 @@ export function Header() {
             {navLinks.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                href={localSections ? link.href.slice(1) : link.href}
                 className="inline-flex min-h-11 items-center rounded-full px-2 font-sans text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {link.label}
@@ -118,7 +118,7 @@ export function Header() {
       {/* Backdrop */}
       <div
         aria-hidden
-        className={`fixed inset-0 z-40 bg-black/50 backdrop-blur-sm transition-opacity duration-300 md:hidden ${
+        className={`fixed inset-0 z-[55] bg-black/50 backdrop-blur-sm transition-opacity duration-300 md:hidden ${
           menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setMenuOpen(false)}
@@ -127,11 +127,12 @@ export function Header() {
       {/* Panel */}
       <div
         id="mobile-menu"
+        inert={!menuOpen}
         ref={drawerRef}
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
-        className={`fixed inset-y-0 right-0 z-50 flex w-72 flex-col rounded-l-3xl border-l border-border bg-card transition-transform duration-300 ease-in-out md:hidden ${
+        className={`fixed inset-y-0 right-0 z-[60] flex w-72 flex-col rounded-l-3xl border-l border-border bg-card transition-transform duration-300 ease-in-out md:hidden ${
           menuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -152,7 +153,7 @@ export function Header() {
           {navLinks.map((link) => (
             <Link
               key={link.href}
-              href={link.href}
+              href={localSections ? link.href.slice(1) : link.href}
               className="rounded-xl px-3 py-3 font-sans text-base font-medium text-foreground transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               onClick={() => setMenuOpen(false)}
             >

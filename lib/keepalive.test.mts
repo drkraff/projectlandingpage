@@ -262,7 +262,7 @@ describe("runKeepalive", () => {
   })
 
   it("documents the cron secret in the readme", () => {
-    const readme = readFileSync(join(root, "README.md"), "utf8")
+    const readme = readFileSync(join(root, "README.md"), "utf8").replace(/\r\n/g, "\n")
     assert.equal(readme.includes("CRON_SECRET"), true)
     assert.equal(readme.includes("/api/cron/keepalive"), true)
     assert.equal(readme.includes("0 6 * * *"), true)

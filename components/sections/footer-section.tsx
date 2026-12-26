@@ -29,7 +29,7 @@ const SOCIAL_ICONS: Record<SocialPlatform, React.ComponentType<LucideProps>> = {
   ),
 }
 
-export function FooterSection() {
+export function FooterSection({ localSections = false }: { localSections?: boolean }) {
   const footer = siteConfig.sections.footer
   if (!footer.enabled) return null
 
@@ -92,7 +92,9 @@ export function FooterSection() {
                   {group.items.map((item) => (
                     <li key={item.label}>
                       <Link
-                        href={item.href}
+                        href={localSections && (item.href === "/#faq" || item.href === "/#features")
+                          ? item.href.slice(1)
+                          : item.href}
                         {...(item.external
                           ? { target: "_blank", rel: "noopener noreferrer" }
                           : {})}

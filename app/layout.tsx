@@ -56,6 +56,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
+      data-scroll-behavior="smooth"
       lang={siteConfig.locale.defaultLocale}
       dir={siteConfig.locale.direction}
       className={fontSans.variable}

@@ -41,15 +41,15 @@ export function CookieConsent() {
 
   return (
     <div
+      id="cookie-consent"
       role="dialog"
       aria-label="Cookie consent"
       aria-live="polite"
       className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-card"
     >
-      <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6">
-        <p className="font-sans text-sm leading-relaxed text-foreground">
-          Essential cookies remember your cookie choice. Optional analytics (Vercel) run only if you
-          accept.{" "}
+      <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-3 sm:flex-row sm:gap-4 sm:py-4 sm:items-center sm:justify-between md:px-6">
+        <p className="font-sans text-sm leading-5 text-foreground">
+          We save your cookie choice. Vercel analytics run only if you accept.{" "}
           <a
             href="/cookies"
             className="underline underline-offset-2 transition-colors hover:text-foreground"
@@ -57,7 +57,7 @@ export function CookieConsent() {
             Cookie policy
           </a>
         </p>
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="grid shrink-0 grid-cols-2 items-center gap-3 sm:flex">
           <Button
             variant="outline"
             size="sm"

@@ -4,11 +4,11 @@ export const electriciansPage = {
   description:
     "Walk the panel, talk the job, and send a clean quote before you leave the driveway. Vela turns your voice note into a quote. Join the waitlist.",
   lead:
-    "Vela is a voice-to-quote app for electricians, plumbers and handymen: you describe the job in a voice note on site, and Vela turns it into a professional quote you can send by WhatsApp or email before you leave.",
-  h1: "Talk the job. Send the electrical quote before you leave.",
+    "Tell Vela how many lights, outlets and labor hours to include. Check your prices and the total before you send it to the homeowner.",
+  h1: "Turn a walkthrough into a written electrical estimate.",
   problem: {
     heading: "Stop writing quotes at the kitchen table",
-    body: "You looked at the panel, counted the circuits, and told the homeowner “I’ll get you a number.” Then it’s 9 p.m., you’re typing line items, and by the time they get it they’ve called two other guys.",
+    body: "It’s 9 p.m. and you’re trying to remember how many outlets the homeowner wanted. Record the count and price while you’re still in the kitchen.",
   },
   steps: [
     {
@@ -24,7 +24,7 @@ export const electriciansPage = {
     {
       title: "Send it before you leave",
       description:
-        "Share it by WhatsApp or email while the customer is still in the driveway. (SMS is coming.)",
+        "Share a link by text or WhatsApp, or attach the PDF to an email.",
     },
   ],
   jobs: {
@@ -47,13 +47,17 @@ export const electriciansPage = {
         "Vela is pre-launch. Join the waitlist and we’ll email you when it’s ready to try.",
     },
     {
+      question: "Can I check the prices before sending?",
+      answer: "Yes. You can edit quantities and prices and review the total before sharing the estimate.",
+    },
+    {
       question: "Do I have to type anything?",
       answer:
         "Talk the job, then review and edit the quote before it goes out. You stay in control of the price.",
     },
     {
       question: "How do I send the quote?",
-      answer: "WhatsApp or email today. SMS is planned.",
+      answer: "Share a link by text or WhatsApp, or attach the PDF to an email.",
     },
     {
       question: "Does it replace Jobber or Housecall Pro?",
@@ -72,7 +76,7 @@ export const electriciansPage = {
   ],
   cta: {
     heading: "Quote it before you leave.",
-    body: "Email only, we’ll write when Vela is ready.",
+    body: "We’ll email you when Vela is ready to try.",
     label: "Join the waitlist",
     href: "/#waitlist",
   },

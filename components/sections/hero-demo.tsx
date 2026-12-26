@@ -1,6 +1,6 @@
 "use client"
 
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react"
+import { useImperativeHandle, type Ref, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import { Pause, Play, Volume2, VolumeX } from "lucide-react"
 
 // Served encode is 720×1280 H.264 with faststart. The 1080p source is /demo/vela-demo.mp4.
@@ -8,7 +8,11 @@ const SRC = "/demo/vela-demo-web.mp4"
 const POSTER = "/demo/vela-demo-poster.jpg"
 const DEFAULT_VOLUME = 0.7
 
-export function HeroDemo() {
+export type DemoHandle = { watch: () => void }
+
+export function HeroDemo({ ref }: { ref?: Ref<DemoHandle> }) {
+  const playerRef = useRef<HTMLDivElement>(null)
+  const playButtonRef = useRef<HTMLButtonElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const startedRef = useRef(false)
   const audioTouchedRef = useRef(false)
@@ -54,6 +58,14 @@ export function HeroDemo() {
     setPlaying(false)
   }
 
+  useImperativeHandle(ref, () => ({
+    watch() {
+      play()
+      playButtonRef.current?.focus({ preventScroll: true })
+      playerRef.current?.scrollIntoView({ block: "nearest" })
+    },
+  }))
+
   function togglePlayback() {
     const video = videoRef.current
     if (!video || video.paused) play()
@@ -96,7 +108,7 @@ export function HeroDemo() {
   const muteLabel = muted ? "Unmute the Vela demo" : "Mute the Vela demo"
 
   return (
-    <div className="w-full rounded-[2rem] border-2 border-primary bg-[#0e0e0e] px-2 pb-2 pt-3 shadow-[0_28px_70px_-30px_rgba(232,69,10,0.55)]">
+    <div ref={playerRef} className="w-full scroll-mb-2 rounded-[2rem] border-2 border-primary bg-[#0e0e0e] px-2 pb-2 pt-3 shadow-[0_28px_70px_-30px_rgba(232,69,10,0.55)]">
       <div aria-hidden className="mx-auto mb-2.5 h-1 w-12 rounded-full bg-white/20" />
       <div
         className="relative aspect-[9/16] w-full overflow-hidden rounded-[1.4rem] bg-black bg-cover bg-center"
@@ -122,6 +134,7 @@ export function HeroDemo() {
           Demo of Vela turning a voice note into a contractor quote.
         </video>
         <button
+          ref={playButtonRef}
           type="button"
           className="absolute inset-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
           aria-label={playbackLabel}
@@ -130,7 +143,7 @@ export function HeroDemo() {
           onClick={togglePlayback}
         >
           {!playing && (
-            <span className="pointer-events-none absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-[#111111] shadow-[0_12px_30px_-8px_rgba(232,69,10,0.8)]">
+            <span className="pointer-events-none absolute left-1/2 top-[55%] flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-[#111111] shadow-[0_12px_30px_-8px_rgba(232,69,10,0.8)]">
               <Play className="size-7 translate-x-px" aria-hidden />
             </span>
           )}

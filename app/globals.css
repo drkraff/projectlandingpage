@@ -139,7 +139,11 @@
     @apply bg-background text-foreground;
   }
   html {
-    @apply scroll-smooth font-sans;
+    @apply motion-safe:scroll-smooth font-sans;
+    scroll-padding-top: 4.25rem;
+  }
+  html:has(#cookie-consent) {
+    scroll-padding-bottom: 8rem;
   }
 }
 

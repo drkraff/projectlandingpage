@@ -83,11 +83,9 @@ export interface HeroConfig {
   enabled: boolean;
   badge?: string;
   headline: string;
-  subheadline: string;
-  /** Short definition shown under the headline. */
-  lead?: string;
+  lead: string;
   primaryCta: CtaButton;
-  secondaryCta?: CtaButton;
+  demoLabel: string;
   /** Key social-proof line shown below CTA, e.g. "Trusted by 500+ teams" */
   socialProofLine?: string;
   media?: HeroMedia;

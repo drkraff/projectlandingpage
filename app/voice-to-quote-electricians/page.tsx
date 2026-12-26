@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, Check } from "lucide-react"
 import { Header } from "@/components/layout/header"
-import { FaqTradeMarks, HowItWorksPanels, QuoteBeforeAfter, TradeMarks } from "@/components/marketing-art"
+import { FaqTradeMarks, HowItWorksPanels } from "@/components/marketing-art"
+import { HeroSection } from "@/components/sections/hero-section"
 import { FooterSection } from "@/components/sections/footer-section"
 import { JsonLd } from "@/components/seo/json-ld"
 import { Reveal } from "@/components/ui/reveal"
@@ -28,15 +29,45 @@ export const metadata: Metadata = {
   }),
 }
 
-function Headline({ text }: { text: string }) {
-  const words = text.trim().split(/\s+/)
-  const last = words.pop() ?? ""
-  const rest = words.join(" ")
+const kitchenEstimate = [
+  ["6 recessed lights", "$510.00"],
+  ["3 GFCI outlets", "$180.00"],
+  ["3 hours of labor", "$285.00"],
+  ["Materials", "$150.00"],
+  ["Subtotal", "$1,125.00"],
+  ["Example tax (8.25%)", "$92.81"],
+] as const
+
+function SampleEstimate() {
   return (
-    <h1 className="max-w-3xl font-sans text-[2rem] font-semibold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-      {rest && <>{rest} </>}
-      <span className="text-primary">{last}</span>
-    </h1>
+    <figure className="grid items-center gap-6 rounded-3xl border border-border bg-card p-4 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-10">
+      <figcaption className="space-y-4">
+        <span className="label-editorial">Kitchen · Voice note</span>
+        <blockquote className="text-balance text-xl font-medium leading-snug tracking-tight sm:text-2xl">
+          “Six recessed lights at $85 each, three GFCI outlets at $60 each, three hours at $95 an hour, plus $150 for materials.”
+        </blockquote>
+        <p className="text-sm text-muted-foreground">Sample estimate with fictional prices.</p>
+      </figcaption>
+      <div className="rounded-2xl border border-border bg-background p-4 sm:p-6">
+        <table className="w-full text-left text-sm tabular-nums sm:text-base">
+          <caption className="pb-4 text-left text-lg font-semibold">Reyes Electric · Kitchen estimate</caption>
+          <tbody>
+            {kitchenEstimate.map(([item, price]) => (
+              <tr key={item} className="border-t border-border">
+                <th scope="row" className="py-2 font-normal text-muted-foreground">{item}</th>
+                <td className="text-right">{price}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot className="border-t border-border text-lg font-semibold">
+            <tr>
+              <th scope="row" className="pt-3">Total</th>
+              <td className="pt-3 text-right text-primary">$1,217.81</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </figure>
   )
 }
 
@@ -45,41 +76,18 @@ export default function ElectriciansPage() {
     <>
       <JsonLd data={faqPageJsonLd(page.faq)} />
       <JsonLd data={electriciansBreadcrumb(siteOrigin, page.path)} />
-      <Header />
+      <Header localSections />
       <main id="main-content">
-        <section className="relative px-4 pb-16 pt-28 md:px-6 md:pb-24 md:pt-32">
-          <div className="mx-auto flex max-w-5xl flex-col">
-            <div className="animate-fade-up mb-6">
-              <span className="inline-flex rounded-full border border-border bg-card px-3 py-1 text-sm font-medium text-muted-foreground">
-                Pre-launch waitlist
-              </span>
-            </div>
-            <div className="animate-fade-up mb-10" style={{ animationDelay: "40ms" }}>
-              <TradeMarks ids={["electrician"]} eager />
-            </div>
-            <div className="animate-fade-up" style={{ animationDelay: "80ms" }}>
-              <Headline text={page.h1} />
-            </div>
-            <div className="animate-fade-up mt-6 max-w-2xl">
-              <p className="font-sans text-base leading-relaxed text-pretty text-foreground md:text-lg">
-                {page.lead}
-              </p>
-            </div>
-            <div className="animate-fade-up mt-10 max-w-2xl" style={{ animationDelay: "160ms" }}>
-              <h2 className="font-sans text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-3xl">
-                {page.problem.heading}
-              </h2>
-              <p className="mt-4 font-sans text-base leading-relaxed text-pretty text-muted-foreground md:text-lg">
-                {page.problem.body}
-              </p>
-            </div>
-            <div className="animate-fade-up mt-8" style={{ animationDelay: "240ms" }}>
-              <WaitlistLink />
-            </div>
+        <HeroSection headline={page.h1} lead={page.lead}>
+          <div className="max-w-xl border-l-2 border-primary pl-5">
+            <h2 className="text-lg font-semibold">{page.problem.heading}</h2>
+            <p className="mt-2 text-pretty leading-relaxed text-muted-foreground">
+              {page.problem.body}
+            </p>
           </div>
-        </section>
+        </HeroSection>
 
-        <section className="relative px-4 py-16 md:px-6 md:py-24">
+        <section id="features" className="relative px-4 pb-16 pt-6 md:px-6 md:pb-24">
           <div className="mx-auto max-w-5xl">
             <Reveal className="mb-8 flex max-w-3xl flex-col gap-3 md:mb-12">
               <h2 className="font-sans text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
@@ -87,7 +95,7 @@ export default function ElectriciansPage() {
               </h2>
             </Reveal>
             <Reveal delay={80} className="mb-8 md:mb-12">
-              <QuoteBeforeAfter />
+              <SampleEstimate />
             </Reveal>
             <Reveal delay={150}>
               <HowItWorksPanels descriptions={page.steps.map((step) => step.description)} />
@@ -178,7 +186,7 @@ export default function ElectriciansPage() {
           </div>
         </section>
       </main>
-      <FooterSection />
+      <FooterSection localSections />
     </>
   )
 }
