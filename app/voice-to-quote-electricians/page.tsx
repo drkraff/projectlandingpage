@@ -47,6 +47,13 @@ function SampleEstimate() {
           “Six recessed lights at $85 each, three GFCI outlets at $60 each, three hours at $95 an hour, plus $150 for materials.”
         </blockquote>
         <p className="text-sm text-muted-foreground">Sample estimate with fictional prices.</p>
+        <Link
+          href="/electrical-estimate-template"
+          className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4"
+        >
+          Use the free electrical estimate template
+          <ArrowRight className="size-4 shrink-0" aria-hidden />
+        </Link>
       </figcaption>
       <div className="rounded-2xl border border-border bg-background p-4 sm:p-6">
         <table className="w-full text-left text-sm tabular-nums sm:text-base">

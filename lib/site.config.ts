@@ -191,11 +191,15 @@ const siteConfig: SiteConfig = {
           ],
         },
         {
-          heading: "Trades",
+          heading: "Electricians",
           items: [
             {
               label: "Voice to quote for electricians",
               href: "/voice-to-quote-electricians",
+            },
+            {
+              label: "Free electrical estimate template",
+              href: "/electrical-estimate-template",
             },
           ],
         },

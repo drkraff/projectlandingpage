@@ -1,0 +1,171 @@
+.page {
+  max-width: 64rem;
+  margin: auto;
+  padding: 7rem 1.5rem 2rem;
+  --ink: light-dark(#ac3306, #ff885d);
+}
+.page h1 {
+  font-size: clamp(2.25rem, 4.7vw, 3.65rem);
+  line-height: 1.07;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  font-weight: 650;
+}
+.page h1 span { color: var(--primary) }
+.lead { margin: 14px 0 34px; font-size: 1.1rem; color: var(--muted-foreground) }
+.workspace, .guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 36px;
+}
+.editor, .preview { min-width: 0 }
+.page h2 { font-weight: 600; font-size: 1.38rem; letter-spacing: -.025em; line-height: 1.22 }
+.page :is(button, summary, .voice a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+  font-size: .925rem;
+  font-weight: 600;
+  border-radius: 24px;
+}
+.page button:enabled:hover, .page summary:hover { background: var(--secondary) }
+.actions { display: flex; gap: 10px }
+.actions button { border: 1px solid color-mix(in srgb, var(--foreground) 25%, transparent); padding: 0 16px }
+.hint { color: var(--muted-foreground); font-size: .86rem; margin: 12px 0 25px; line-height: 1.5 }
+.columns, .row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14% 18% 18% 34px;
+  align-items: center;
+  gap: 7px;
+}
+.columns { margin: 17px 0 7px; font-size: .825rem; color: var(--muted-foreground) }
+.columns :nth-child(4), .row span { text-align: right }
+.row { margin-bottom: 8px; font-size: .925rem; font-variant-numeric: tabular-nums }
+.row span { overflow-wrap: anywhere; font-weight: 600 }
+.row button { width: 100%; color: var(--muted-foreground) }
+.row button:hover { color: var(--destructive) }
+.editor label { display: block; margin-top: 16px; font-size: .9rem; font-weight: 500 }
+.editor :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-radius: 10px;
+  padding: 9px 10px;
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--foreground) 19%, transparent);
+  min-height: 45px;
+  font: 400 1rem/1.4 var(--font-sans), sans-serif;
+}
+.editor :is(input,textarea)::placeholder { color: light-dark(#646464, #a2a2a2) }
+.editor label :is(input,textarea) { margin-top: 6px }
+.editor textarea { resize: vertical }
+.editor :is(input,textarea):focus { outline: 2px solid var(--ring); outline-offset: 1px }
+.editor input[aria-invalid="true"], .row[data-invalid="true"] input { border-color: var(--destructive) }
+.row p, .error { grid-column: 1/-1; font-size: .85rem; color: var(--destructive) }
+.editor .add { padding-right: 14px; color: var(--ink) }
+.tax { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0 24px; margin: 12px 0 22px; border-block: 1px solid var(--border) }
+.tax label { margin: 0 }
+.tax span { display: block; color: var(--muted-foreground); font-size: .82rem; font-weight: normal }
+.tax input { width: 105px; text-align: right }
+.error { margin: -14px 0 20px }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px }
+.caption { display: flex; gap: 6px; align-items: center; margin: 0 0 13px; font-weight: 600; font-size: .96rem }
+.caption svg, .voice > svg { color: var(--primary) }
+.preview { position: sticky; top: 85px; scroll-margin-top: 15px }
+.paper {
+  color: #191919;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #0002, 0 16px 48px #0001;
+  padding: 26px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.letterhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 2px solid #e8450a; padding-bottom: 12px }
+.letterhead strong { font-size: 2em; font-weight: 650; letter-spacing: -.04em }
+.letterhead > div { text-align: right }
+.people { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin: 18px 0 }
+.paper small { display: block; font-size: .78em; font-weight: 650; text-transform: uppercase; letter-spacing: .08em; color: #606060; margin-bottom: 3px }
+.note { white-space: pre-wrap; margin-top: 14px }
+.paper table { width: 100%; margin-top: 18px; font-size: .96em; text-align: right; border-collapse: collapse; table-layout: fixed }
+.paper :is(th,td) { padding: 7px 0 7px 4px; border-bottom: 1px solid #dedede }
+.paper th { font-size: .9em; color: #565656; border-color: #aaa }
+.paper :is(th,td):first-child { width: 39%; text-align: left; padding-left: 0 }
+.paper th:nth-child(2) { width: 12% }
+.paper th:last-child { width: 26% }
+.totals { margin-top: 9px }
+.totals p { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0 }
+.totals p:last-child { border-top: 1px solid #222; padding-top: 10px; margin-top: 7px; font-size: 1.42em; font-weight: 600 }
+.writeIn { margin-top: 15px; border-bottom: 1px solid #aaa; min-height: 4em }
+.warning { color: #a2170a; margin-top: 15px }
+.preview .print { width: 100%; background: var(--primary); color: #101010; margin-top: 18px; min-height: 50px; font-size: 1rem }
+.preview .print:enabled:hover { background: #ff652b }
+.print:disabled { cursor: not-allowed; opacity: .55 }
+.guide { border-top: 1px solid var(--border); margin-top: 60px; padding-top: 44px }
+.guide p, .voice blockquote { margin-top: 15px; color: var(--muted-foreground); line-height: 1.65 }
+.voice { padding: 24px; background: var(--card); border: 1px solid var(--border); border-radius: 16px }
+.voice h2 { margin-top: 12px }
+.voice blockquote { margin-bottom: 10px }
+.voice a { color: var(--ink); padding: 6px 0; justify-content: start; line-height: 1.35 }
+.voice a:hover { text-decoration: underline }
+.voice svg { flex-shrink: 0 }
+.voice video { width: 100%; max-height: 420px; background: #111; border-radius: 10px }
+.mobile, .mobileLabel { display: none }
+.people b:empty, .people[data-blank="true"] > div > div:empty { display: block; border-bottom: 1px solid #aaa; min-height: 1.6em }
+.people[data-blank="true"] b:empty, .people[data-blank="true"] > div > div:empty { min-height: 2em }
+
+@media (max-height: 790px) {
+  .preview { position: static }
+}
+@media (max-width: 900px) {
+  .page { max-width: 640px; padding: 6rem 18px 12px }
+  .workspace, .guide { display: block }
+  .preview { position: static; margin-top: 32px }
+  .lead { font-size: 1rem; margin-bottom: 24px }
+  .voice { margin-top: 24px }
+  .mobile {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    position: sticky; bottom: 0; margin: 18px -18px 0; padding: 14px 18px calc(14px + env(safe-area-inset-bottom));
+    background: var(--background); border-top: 1px solid var(--border); font-weight: 600; font-size: .95rem;
+  }
+  .mobile span:last-child { color: var(--ink) }
+  .editor input, .editor textarea { scroll-margin-bottom: 75px }
+  .guide { margin-top: 24px }
+}
+@media (max-width: 540px) {
+  .actions { gap: 6px; flex-wrap: wrap }
+  .actions button { padding: 0 11px; font-size: .85rem; gap: 6px }
+  .row, .columns { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.2fr) 42px }
+  .row { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border) }
+  .columns { display: none }
+  .editor h2 { margin-bottom: 14px }
+  .mobileLabel { display: block; font-size: .8rem; color: var(--muted-foreground); line-height: 1.1; margin-top: 4px }
+  .row small:last-of-type { grid-column: 3/5; text-align: right }
+  .row input:first-child { grid-column: 1 / 4 }
+  .row button { grid-column: 4; grid-row: 1 }
+  .row span { grid-column: 3 / 5 }
+  .fields { grid-template-columns: minmax(0, 1fr) }
+  .paper { padding: 17px; font-size: 12px }
+  .preview .hint { margin-bottom: 10px }
+}
+@media print {
+  :global(body):has(.page), :global(html):has(.page) { background: white; color: black; color-scheme: light }
+  :global(body):has(.page) > :global(.fixed), :global(body):has(.page) :global(#cookie-consent),
+  .screen, .editor, .caption, .preview .print, .preview .hint, .mobile, .guide { display: none !important }
+  .page, .workspace, .preview, .paper {
+    display: block; margin: 0; padding: 0; width: 100%; max-width: none; position: static;
+    border: none; border-radius: 0; box-shadow: none;
+  }
+  .paper { font-size: 11pt }
+  .paper :is(th, td) { padding-block: 8pt }
+  .totals, .paper tr, .letterhead, .people, .note { break-inside: avoid }
+  .writeIn { min-height: 54pt }
+  .people { gap: 35pt }
+  .paper tr:has(td:empty) td { padding-block: 10pt }
+}

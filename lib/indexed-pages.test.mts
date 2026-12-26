@@ -105,7 +105,7 @@ describe("home waitlist copy", () => {
 })
 
 describe("sitemapEntries", () => {
-  it("lists home, the trade page, then the three legal paths", () => {
+  it("lists home, the trade page, the free template and the three legal paths", () => {
     const entries = sitemapEntries({
       origin: "https://www.velaquote.com",
       tradePath: electriciansPage.path,
@@ -121,6 +121,12 @@ describe("sitemapEntries", () => {
         url: "https://www.velaquote.com/voice-to-quote-electricians",
         lastModified: "2026-12-26",
         changeFrequency: "weekly",
+        priority: 0.8,
+      },
+      {
+        url: "https://www.velaquote.com/electrical-estimate-template",
+        lastModified: "2026-12-26",
+        changeFrequency: "monthly",
         priority: 0.8,
       },
       {

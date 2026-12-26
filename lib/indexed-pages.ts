@@ -74,6 +74,12 @@ export function sitemapEntries({ origin, tradePath }: { origin: string; tradePat
       changeFrequency: "weekly" as const,
       priority: 0.8,
     },
+    {
+      url: origin + "/electrical-estimate-template",
+      lastModified: "2026-12-26",
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
     ...Object.values(legalDocuments).map((document) => ({
       url: origin + document.path,
       lastModified: document.lastModified,
