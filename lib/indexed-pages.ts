@@ -24,8 +24,6 @@ const legalDocuments = {
   },
 } as const
 
-const contentRevisedOn = "2026-11-10"
-
 export function legalDocument(id: "privacy" | "terms" | "cookies") {
   return legalDocuments[id]
 }
@@ -66,13 +64,13 @@ export function sitemapEntries({ origin, tradePath }: { origin: string; tradePat
   return [
     {
       url: origin,
-      lastModified: contentRevisedOn,
+      lastModified: "2026-12-26",
       changeFrequency: "weekly" as const,
       priority: 1,
     },
     {
       url: origin + tradePath,
-      lastModified: contentRevisedOn,
+      lastModified: "2026-12-26",
       changeFrequency: "weekly" as const,
       priority: 0.8,
     },

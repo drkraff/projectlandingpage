@@ -1,8 +1,8 @@
 export const electriciansPage = {
   path: "/voice-to-quote-electricians",
-  title: "Voice to Quote App for Electricians | Vela",
+  title: "Estimating App for Residential Electricians | Vela",
   description:
-    "Walk the panel, talk the job, and send a clean quote before you leave the driveway. Vela turns your voice note into a quote. Join the waitlist.",
+    "See how a voice note becomes a written electrical estimate. Check prices for lights, outlets and labor in a sample kitchen job. Join Vela’s waitlist.",
   lead:
     "Tell Vela how many lights, outlets and labor hours to include. Check your prices and the total before you send it to the homeowner.",
   h1: "Turn a walkthrough into a written electrical estimate.",

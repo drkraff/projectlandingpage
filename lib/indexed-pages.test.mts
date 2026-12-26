@@ -13,7 +13,7 @@ const lead =
   "Tell Vela how many lights, outlets and labor hours to include. Check your prices and the total before you send it to the homeowner."
 
 const homeDescription =
-  "Talk the job on site and Vela turns your voice note into a clean quote you can share by WhatsApp or email before you leave. Join the pre-launch waitlist."
+  "Turn a voice note into an itemized estimate using your own prices. Watch Vela’s 24-second demo and join the pre-launch waitlist."
 
 const privacyDescription =
   "How Vela collects, uses and protects your data. The only personal data this waitlist site collects is the email address you submit."
@@ -33,7 +33,20 @@ const stubImage = {
 }
 
 describe("indexed page copy", () => {
-  it("keeps the electricians lead, the live FAQ answer, and the home sentence", () => {
+  it("gives each product page its own search title and description", () => {
+    assert.equal(siteConfig.seo.title, "Create Contractor Estimates by Voice | Vela")
+    assert.equal(siteConfig.seo.description, homeDescription)
+    assert.equal(electriciansPage.title, "Estimating App for Residential Electricians | Vela")
+    assert.equal(
+      electriciansPage.description,
+      "See how a voice note becomes a written electrical estimate. Check prices for lights, outlets and labor in a sample kitchen job. Join Vela’s waitlist.",
+    )
+    for (const description of [homeDescription, electriciansPage.description]) {
+      assert.ok(description.length <= 160)
+    }
+  })
+
+  it("keeps the electricians lead and pre-launch FAQ answer", () => {
     assert.equal(electriciansPage.lead, lead)
     assert.notEqual(electriciansPage.lead, electriciansPage.description)
     const answer = electriciansPage.faq.find((item) => item.question === "Is Vela live?")?.answer
@@ -41,8 +54,6 @@ describe("indexed page copy", () => {
       answer,
       "Vela is pre-launch. Join the waitlist and we’ll email you when it’s ready to try.",
     )
-    assert.equal(siteConfig.seo.description, homeDescription)
-    assert.ok(homeDescription.length <= 160)
   })
 
   it("describes the legal pages without the home sentence", () => {
@@ -102,13 +113,13 @@ describe("sitemapEntries", () => {
     assert.deepEqual(entries, [
       {
         url: "https://www.velaquote.com",
-        lastModified: "2026-11-10",
+        lastModified: "2026-12-26",
         changeFrequency: "weekly",
         priority: 1,
       },
       {
         url: "https://www.velaquote.com/voice-to-quote-electricians",
-        lastModified: "2026-11-10",
+        lastModified: "2026-12-26",
         changeFrequency: "weekly",
         priority: 0.8,
       },
@@ -135,11 +146,6 @@ describe("sitemapEntries", () => {
       assert.equal(typeof entry.lastModified, "string")
       assert.equal(entry.lastModified instanceof Date, false)
     }
-    assert.equal(entries[0].lastModified, "2026-11-10")
-    assert.equal(entries[1].lastModified, "2026-11-10")
-    assert.equal(entries[2].lastModified, "2026-10-27")
-    assert.equal(entries[3].lastModified, "2026-10-27")
-    assert.equal(entries[4].lastModified, "2026-10-27")
   })
 })
 
